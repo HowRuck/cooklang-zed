@@ -9,8 +9,8 @@ icon = "icon.png"
 snippets = ["./snippets/cooklang.json"]
 
 [grammars.cooklang]
-repository = "https://github.com/cooklang/tree-sitter-cooklang"
-commit = "e156545d31b807ebd765f60f17eab968c94e2964"
+repository = "https://github.com/swonky/tree-sitter-cooklang"
+commit = "c261245bd206a2cfd541a13b927ea38fe2828c86"
 
 [language_servers.cooklang]
 name = "Cooklang LSP"

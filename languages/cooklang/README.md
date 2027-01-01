@@ -6,34 +6,25 @@ This directory contains Tree-sitter query files (`.scm`) and language configurat
 
 | File | Origin | Purpose |
 |------|--------|---------|
-| `config.toml` | Written for this extension | Language configuration: file extensions (`.cook`, `.menu`), comment syntax, bracket pairs (`{}`, `()`), autoclose behavior |
-| `highlights.scm` | Adapted from [cooklang/tree-sitter-cooklang](https://github.com/cooklang/tree-sitter-cooklang/blob/master/queries/highlights.scm) | Syntax highlighting: maps grammar nodes to Zed highlight groups |
-| `folds.scm` | Copied from [cooklang/tree-sitter-cooklang](https://github.com/cooklang/tree-sitter-cooklang/blob/master/queries/folds.scm) | Code folding regions (frontmatter, block comments) |
-| `injections.scm` | Copied from [cooklang/tree-sitter-cooklang](https://github.com/cooklang/tree-sitter-cooklang/blob/master/queries/injections.scm) | Injects YAML language into frontmatter blocks for nested highlighting |
+| `config.toml` | Written for this extension | Language configuration: file extensions (`.cook`, `.menu`), comment syntax (`--` line, `[- ... -]` inline block), bracket pairs (`{}`, `()`, `[]`), autoclose behavior |
+| `highlights.scm` | Adapted from [swonky/tree-sitter-cooklang](https://github.com/swonky/tree-sitter-cooklang/blob/main/queries/highlights.scm) | Syntax highlighting: maps grammar nodes to Zed highlight groups |
+| `folds.scm` | Written for this extension | Code folding regions (frontmatter, sections) |
+| `injections.scm` | Written for this extension | Injects YAML language into frontmatter content for nested highlighting |
 | `tasks.json` | Written for this extension | Task runner integration: `cook server`, CLI commands, API endpoint queries |
-
-## Why `highlights.scm` is adapted
-
-The upstream `highlights.scm` uses standard Tree-sitter capture names designed for Neovim and other editors. Zed uses its own highlight group conventions that map to theme colors. Only two changes were needed:
-
-| Upstream capture | Zed capture | Reason |
-|-----------------|-------------|--------|
-| `@constant` | `@variable` | Zed themes style `@variable` for identifiers; `@constant` is reserved for true constants |
-| `@tag` | `@title` | Zed uses `@title` for heading-like elements (sections in Cooklang) |
-
-All other captures (`@string`, `@keyword`, `@number`, `@type`, `@operator`, `@comment`, `@punctuation.*`) are identical to upstream.
-
-Additional improvements over upstream:
-
-- Scoped bracket highlighting: `(` `)` within `preparation` nodes, `{` `}` within `quantity` nodes (upstream uses global matches).
-- Scoped `---` delimiter highlighting within `frontmatter` nodes (upstream uses global match).
-- Added `{` `}` bracket highlighting for quantities (not in upstream).
 
 ## Grammar source
 
-The Tree-sitter grammar comes from the official Cooklang organization:
-
-- Repository: [`cooklang/tree-sitter-cooklang`](https://github.com/cooklang/tree-sitter-cooklang)
-- Pinned commit: `e156545d31b807ebd765f60f17eab968c94e2964`
+- Repository: [`swonky/tree-sitter-cooklang`](https://github.com/swonky/tree-sitter-cooklang)
+- Pinned commit: `c261245bd206a2cfd541a13b927ea38fe2828c86`
 
 Zed fetches and compiles this grammar to WebAssembly (WASM) automatically. The `.scm` query files in this directory are loaded alongside the compiled grammar.
+
+This grammar was chosen over the official `cooklang/tree-sitter-cooklang` because it exposes the quantity closing brace `}` as a visible token — the official grammar consumes it via a hidden external-scanner token (`_quantity_close`), which makes it impossible to capture in a query. It also provides a richer node taxonomy (integer/decimal/fractional quantities, units, step/section references, directives).
+
+Caveat: this is a small, unaffiliated, single-maintainer project. If it becomes unmaintained, switching grammars requires rewriting the query files against the other grammar's node names.
+
+## Why `highlights.scm` is adapted
+
+The upstream `highlights.scm` uses Neovim capture names (`@markup.heading`, `@nospell`, `@keyword.modifier`, ...) that Zed does not recognize. The adaptation maps the same nodes to Zed capture names (`@title`, `@comment`, `@keyword`, ...).
+
+Unlike the previous grammar, both the opening `{` and closing `}` braces are captured as `@punctuation.bracket`, so quantity braces highlight consistently across ingredients, cookware, and timers.

@@ -1,48 +1,55 @@
 ; Cooklang syntax highlighting queries for Zed
+; Grammar: https://github.com/swonky/tree-sitter-cooklang
+; Adapted from the grammar's own queries/highlights.scm, using Zed capture names.
 
-; Comments
+; Comments (line: `--`, inline block: `[- ... -]`)
 (comment) @comment
-(block_comment) @comment
-
-; Recipe notes (user-facing, distinct from comments)
-(recipe_note ">" @punctuation.special)
-(recipe_note text: (recipe_note_text) @string)
-
-; Sections
-(section_name) @title
-
-; Metadata
-(metadata key: (metadata_key) @keyword)
-(metadata ":" @punctuation.delimiter)
-(metadata value: (metadata_value) @string)
+(comment_line) @comment
 
 ; Frontmatter
-(frontmatter "---" @punctuation.delimiter)
-(frontmatter_content) @string
+(metadata_start) @punctuation.delimiter
+(metadata_end) @punctuation.delimiter
+(metadata_content) @string
 
-; Ingredients
-"@" @punctuation.special
-(ingredient name: (ingredient_name) @variable)
-(ingredient name: (recipe_reference) @string.special)
+; Sections (the heading node includes its `=` prefix; capture the name only)
+(heading name: (text) @title)
 
-; Cookware
-"#" @punctuation.special
-(cookware name: (cookware_name) @variable)
+; Recipe notes (the note node spans a trailing newline; capture the text only)
+(note (text) @string.special)
 
-; Timer
-"~" @punctuation.special
-(timer name: (timer_name) @variable)
+; Ingredients, cookware, timers
+(ingredient name: (identifier) @variable)
+(ingredient target: (identifier) @string.special)
+(cookware name: (identifier) @variable)
+(timer name: (identifier) @variable)
 
 ; Amounts
-(quantity_value) @number
-(quantity_unit) @type
-(percent_separator) @operator
+(integer) @number
+(decimal) @number
+(unit) @type
+(string) @string
+(scale) @type
 
-; Preparations (e.g., "diced" in @tomato{2}(diced))
-(preparation "(" @punctuation.bracket)
-(preparation ")" @punctuation.bracket)
-(preparation content: (preparation_content) @string)
+; Step and section references
+(step_reference) @string.special
+(section_reference) @string.special
 
-; Quantity opening brace (the closing brace is a hidden external token
-; and cannot be captured in a query)
-(quantity "{" @punctuation.bracket)
+; Directives and metadata
+(directive ">>" @keyword)
+(metadata key: (identifier) @property)
+(mode key: (identifier) @keyword)
+
+; Element markers
+"@" @punctuation.special
+"#" @punctuation.special
+"~" @punctuation.special
+">" @punctuation.special
+
+; Modifiers
+["?" "+" "&"] @keyword
+
+; Brackets — both braces are visible tokens in this grammar
+["{" "}" "}(" "(" ")" "[" "]"] @punctuation.bracket
+
+; Delimiters
+["%" "|" ":" "/" "-"] @punctuation.delimiter

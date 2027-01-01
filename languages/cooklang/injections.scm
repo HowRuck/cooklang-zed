@@ -1,4 +1,5 @@
 ; Inject YAML highlighting into frontmatter
+; Grammar: https://github.com/swonky/tree-sitter-cooklang
 (frontmatter
-  (frontmatter_content) @injection.content
+  content: (metadata_content) @injection.content
   (#set! injection.language "yaml"))

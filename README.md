@@ -4,7 +4,7 @@ A [Zed](https://zed.dev) extension that adds support for the [Cooklang](https://
 
 ## Features
 
-- Syntax highlighting via [tree-sitter-cooklang](https://github.com/cooklang/tree-sitter-cooklang)
+- Syntax highlighting via [tree-sitter-cooklang](https://github.com/swonky/tree-sitter-cooklang)
 - Language Server Protocol (LSP) integration via [`cookcli`](https://github.com/cooklang/cookcli) (`cook lsp`)
   - Real-time diagnostics (missing braces, invalid syntax)
   - Auto-completion for ingredients (`@`), cookware (`#`), timers (`~`), and units (`%`)
@@ -299,5 +299,5 @@ cargo build --release --target wasm32-wasip2
 - [CookCLI Server API Reference](https://cooklang.org/cli/commands/api/)
 - [Cooklang Skills (agent plugin)](https://github.com/cooklang/cooklang-skills)
 - [Cook MCP Server](https://github.com/cook-md/cook-mcp)
-- [Tree-sitter Cooklang Grammar](https://github.com/cooklang/tree-sitter-cooklang)
+- [Tree-sitter Cooklang Grammar](https://github.com/swonky/tree-sitter-cooklang)
 - [Zed Extension Documentation](https://zed.dev/docs/extensions)
