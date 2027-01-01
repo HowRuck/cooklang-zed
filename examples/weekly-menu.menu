@@ -1,0 +1,36 @@
+---
+title: Weekly Meal Plan
+tags: [menu, weekly]
+description: Sample weekly meal plan demonstrating menu files
+---
+
+= Monday
+
+! [[pancakes]] for breakfast
+! [[carbonara]] for dinner
+
+= Tuesday
+
+! [[stir-fry]] for dinner
+
+= Wednesday
+
+! [[pancakes]] for breakfast
+! [[stir-fry]] for dinner
+
+= Thursday
+
+! [[carbonara]] for dinner
+
+= Friday
+
+! [[stir-fry]] for dinner
+
+= Saturday
+
+! [[pancakes]] for brunch
+! [[carbonara]] for dinner
+
+= Sunday
+
+! [[carbonara]] for dinner
