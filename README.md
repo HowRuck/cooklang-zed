@@ -25,6 +25,29 @@ The extension automatically downloads and installs everything:
 
 Both versions are pinned in `src/lib.rs` (`COOK_CLI_VERSION` and `COOKMD_VERSION` constants). Update these constants to upgrade. Old versions are cleaned up automatically.
 
+### Known issue: LSP positions after non-ASCII characters
+
+cookcli v0.45.0 bundles `cooklang-language-server` 0.7.2, which ignores LSP position-encoding negotiation: it emits and expects UTF-8 **byte offsets** but never declares `positionEncoding` in its initialize response, so clients fall back to the spec default of UTF-16 (Zed offers only UTF-16). Every diagnostic, hover, completion, and semantic token **after a multibyte character** (`é`, `ü`, `ñ`, …) is shifted by the byte/character difference. Note the LSP reports its own crate version in the editor (e.g. "0.7.2"), which is versioned independently from the cookcli binary version.
+
+The upstream crate fixed this in `cooklang-language-server` **0.8.0**, but no cookcli release bundles it yet, so bumping `COOK_CLI_VERSION` cannot pick up the fix. Until a fixed cookcli release exists, a local stopgap is to build cookcli from source with the dependency bumped and drop the binary into the extension cache — the extension skips its download when the cached binary exists:
+
+```bash
+# 1. Use the release source tarball (git clones lack the prebuilt web assets
+#    the build script requires)
+curl -L -o cook-src.tar.gz https://github.com/cooklang/cookcli/releases/download/v0.45.0/cook-0.45.0-source.tar.gz
+tar xzf cook-src.tar.gz && cd cookcli-0.45.0
+
+# 2. Bump the LSP crate and build
+sed -i 's/cooklang-language-server = { version = "0.7.2"/cooklang-language-server = { version = "0.8"/' Cargo.toml
+cargo build --release
+
+# 3. Install into the extension cache (Linux path; differs on macOS/Windows).
+#    Back up the original first; if it is running, mv a new file over it.
+cp target/release/cook ~/.local/share/zed/extensions/work/cooklang/cookcli-0.45.0/cook
+```
+
+Restart Zed (or the language server) afterwards. The stopgap lives in the `cookcli-0.45.0` cache directory: once `COOK_CLI_VERSION` is bumped, the extension uses a fresh directory and downloads the official binary again, so the stopgap disappears on its own when a fixed cookcli release is pinned.
+
 ## Installation
 
 ### From Zed extensions (coming soon)
