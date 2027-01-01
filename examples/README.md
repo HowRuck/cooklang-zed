@@ -9,6 +9,7 @@ Sample Cooklang files for testing the extension and learning the syntax.
 | `stir-fry.cook`        | Ingredient preparation notes (`(diced)`), anonymous cookware (`{}`) |
 | `weekly-menu.menu`     | Menu files with recipe references (`@./recipe{servings}`)           |
 | `config/pantry.conf`   | Pantry inventory (TOML): sections, quantities, expiry, low stock    |
+| `config/aisle.conf`    | Shopping-list aisles: categories and ingredient synonyms (`\|`)     |
 
 ## Pantry
 
@@ -22,6 +23,8 @@ Stock matching is **unit-strict**: a recipe asking for `125%g` flour is not
 covered by a pantry entry in `kg` — `cook` warns about the mismatch. The
 example quantities therefore use the same units as the recipes; `sea salt`
 (`pinch`) and `butter` (`knob`) intentionally mismatch to show the warning.
+`stir-fry.cook` uses spoon/cup units (tbsp, tsp, cups) against the metric
+pantry, so its shopping list shows several more mismatch warnings — same rule.
 
 Try from this directory:
 
@@ -32,6 +35,19 @@ cook pantry depleted              # out of stock / below low threshold
 cook pantry recipes               # recipes fully cookable from stock
 cook pantry recipes --partial     # + recipes missing a few ingredients
 cook shopping-list pancakes.cook  # only what is NOT already in stock
+```
+
+## Aisles
+
+`config/aisle.conf` groups ingredients into shopping-list categories. Format:
+`[category]` headers, one ingredient per line, synonyms separated by `|` (the
+first name is the one shown in lists), `//` comments. Lookup is
+case-insensitive and each name may appear only once in the file. The LSP loads
+it too (workspace `config/` dir or root) and offers its names and synonyms in
+`@` completion.
+
+```sh
+cook shopping-list pancakes.cook  # list grouped by aisle category
 ```
 
 ## Images
