@@ -1,0 +1,49 @@
+name: validate
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'extension.toml'
+      - 'Cargo.toml'
+      - 'languages/cooklang/config.toml'
+      - 'languages/cooklang/tasks.json'
+      - 'snippets/cooklang.json'
+      - 'schemas/**'
+      - '.github/workflows/validate.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'extension.toml'
+      - 'Cargo.toml'
+      - 'languages/cooklang/config.toml'
+      - 'languages/cooklang/tasks.json'
+      - 'snippets/cooklang.json'
+      - 'schemas/**'
+      - '.github/workflows/validate.yml'
+  workflow_dispatch:
+
+jobs:
+  validate-manifest:
+    name: validate-manifest
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: install-uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+
+      - name: validate-extension-toml
+        run: uvx check-jsonschema --schemafile schemas/extension.schema.json extension.toml
+
+      - name: validate-cargo-toml
+        run: uvx check-jsonschema --schemafile https://json.schemastore.org/cargo.json Cargo.toml
+
+      - name: validate-config-toml
+        run: uvx check-jsonschema --schemafile schemas/language-config.schema.json languages/cooklang/config.toml
+
+      - name: validate-snippets-json
+        run: uvx check-jsonschema --schemafile schemas/snippets.schema.json snippets/cooklang.json
+
+      - name: validate-tasks-json
+        run: uvx check-jsonschema --schemafile schemas/tasks.schema.json languages/cooklang/tasks.json
