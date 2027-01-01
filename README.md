@@ -20,10 +20,10 @@ A [Zed](https://zed.dev) extension that adds support for the [Cooklang](https://
 
 The extension automatically downloads and installs everything:
 
-- The `cook` command-line interface (CLI), downloaded from [cooklang/cookcli releases](https://github.com/cooklang/cookcli/releases).
-- The `@cookmd/mcp` package, installed via Zed's managed npm and Node.js runtime.
+- The `cook` command-line interface (CLI), downloaded from [cooklang/cookcli releases](https://github.com/cooklang/cookcli/releases). Pinned to v0.45.0.
+- The `@cookmd/mcp` package, installed via Zed's managed npm and Node.js runtime. Pinned to v0.2.5.
 
-The `cook` CLI is always checked against the latest GitHub release. Old versions are cleaned up automatically.
+Both versions are pinned in `src/lib.rs` (`COOK_CLI_VERSION` and `COOKMD_VERSION` constants). Update these constants to upgrade. Old versions are cleaned up automatically.
 
 ## Installation
 

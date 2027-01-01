@@ -3,9 +3,9 @@
 //! This extension provides syntax highlighting, diagnostics, and completions
 //! for [Cooklang](https://cooklang.org) recipe files (`.cook`).
 //!
-//! The `cook` CLI (language server) is always downloaded from GitHub releases.
-//! The official [`@cookmd/mcp`](https://github.com/cook-md/cook-mcp) server
-//! provides MCP tools for Zed's AI agent, installed via Zed's managed npm.
+//! The `cook` CLI (language server) and the official `@cookmd/mcp` server
+//! are pinned to specific versions for reproducible builds. Update the
+//! version constants below to upgrade.
 
 use std::fs;
 use zed_extension_api::{self as zed, ContextServerId, LanguageServerId, Result};
@@ -63,47 +63,27 @@ const COOK_SPEC: BinarySpec = BinarySpec {
     asset_name: cook_asset_name,
 };
 
+/// Pinned version of the `cook` CLI. Update to upgrade.
+const COOK_CLI_VERSION: &str = "0.45.0";
+
 /// npm package name for the official Cook MCP server.
 const COOKMD_PACKAGE: &str = "@cookmd/mcp";
+/// Pinned version of the MCP server. Update to upgrade.
+const COOKMD_VERSION: &str = "0.2.5";
 /// Path to the server entry point within the npm package.
 const COOKMD_SERVER_PATH: &str = "node_modules/@cookmd/mcp/bin/cook-mcp.js";
 
 /// Downloads a binary from GitHub releases, caching by version.
 ///
-/// Always fetches the latest release. Returns the cached path if the
-/// version matches; otherwise downloads and removes old versions.
+/// Uses the pinned version constant. Returns the cached path if already
+/// downloaded; otherwise downloads from the GitHub release URL directly.
 ///
 /// # Errors
 ///
-/// Returns an error if the release cannot be fetched, no matching asset
-/// exists, or the download fails.
-fn download_binary(spec: &BinarySpec) -> Result<String> {
-    let release = zed::latest_github_release(
-        spec.repo,
-        zed::GithubReleaseOptions {
-            require_assets: true,
-            pre_release: false,
-        },
-    )?;
-
-    // release.version is the raw tag name (e.g. "v0.45.0"); asset names
-    // use the version without the "v" prefix.
-    let version = release.version.trim_start_matches('v');
+/// Returns an error if the download fails or the asset name cannot be built.
+fn download_binary(spec: &BinarySpec, version: &str) -> Result<String> {
     let (platform, arch) = zed::current_platform();
-
     let asset_name = (spec.asset_name)(version, platform, arch)?;
-
-    let asset = release
-        .assets
-        .iter()
-        .find(|asset| asset.name == asset_name)
-        .ok_or_else(|| {
-            format!(
-                "no asset found matching {asset_name:?} in {}/releases; available: {:?}",
-                spec.repo,
-                release.assets.iter().map(|a| &a.name).collect::<Vec<_>>()
-            )
-        })?;
 
     let version_dir = format!("{}-{version}", spec.cache_prefix);
     let binary_path = match platform {
@@ -116,15 +96,20 @@ fn download_binary(spec: &BinarySpec) -> Result<String> {
         fs::create_dir_all(&version_dir)
             .map_err(|err| format!("failed to create directory '{version_dir}': {err}"))?;
 
+        let url = format!(
+            "https://github.com/{}/releases/download/v{version}/{asset_name}",
+            spec.repo
+        );
+
         zed::download_file(
-            &asset.download_url,
+            &url,
             &version_dir,
             match platform {
                 zed::Os::Windows => zed::DownloadedFileType::Zip,
                 _ => zed::DownloadedFileType::GzipTar,
             },
         )
-        .map_err(|e| format!("failed to download {}: {e}", spec.binary_name))?;
+        .map_err(|e| format!("failed to download {asset_name} from {url}: {e}"))?;
 
         zed::make_file_executable(&binary_path)?;
 
@@ -153,7 +138,7 @@ struct CooklangExtension {
 }
 
 impl CooklangExtension {
-    /// Returns the `cook` binary path, downloading the latest release.
+    /// Returns the `cook` binary path, downloading the pinned version.
     fn language_server_binary_path(
         &mut self,
         language_server_id: &LanguageServerId,
@@ -164,7 +149,7 @@ impl CooklangExtension {
             &zed::LanguageServerInstallationStatus::CheckingForUpdate,
         );
 
-        let path = download_binary(&COOK_SPEC)?;
+        let path = download_binary(&COOK_SPEC, COOK_CLI_VERSION)?;
 
         zed::set_language_server_installation_status(
             language_server_id,
@@ -174,7 +159,7 @@ impl CooklangExtension {
         Ok(path)
     }
 
-    /// Ensures `@cookmd/mcp` is installed, returns its entry point path.
+    /// Ensures `@cookmd/mcp` is installed at the pinned version.
     ///
     /// Uses Zed's managed Node.js and npm; no system Node.js required.
     fn cookmd_server_path(&mut self) -> Result<String> {
@@ -184,12 +169,11 @@ impl CooklangExtension {
             return Ok(COOKMD_SERVER_PATH.to_string());
         }
 
-        let version = zed::npm_package_latest_version(COOKMD_PACKAGE)?;
         let installed = zed::npm_package_installed_version(COOKMD_PACKAGE)?;
 
-        if !server_exists || installed.as_ref() != Some(&version) {
-            zed::npm_install_package(COOKMD_PACKAGE, &version)
-                .map_err(|e| format!("failed to install {COOKMD_PACKAGE}@{version}: {e}"))?;
+        if !server_exists || installed.as_deref() != Some(COOKMD_VERSION) {
+            zed::npm_install_package(COOKMD_PACKAGE, COOKMD_VERSION)
+                .map_err(|e| format!("failed to install {COOKMD_PACKAGE}@{COOKMD_VERSION}: {e}"))?;
 
             if !fs::metadata(COOKMD_SERVER_PATH).is_ok_and(|s| s.is_file()) {
                 return Err(format!(
