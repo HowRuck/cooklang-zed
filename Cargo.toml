@@ -2,7 +2,7 @@
 name = "zed_cooklang"
 version = "0.1.0"
 edition = "2024"
-rust-version = "1.100"
+rust-version = "1.98"
 publish = false
 license = "MIT"
 description = "Cooklang recipe markup language support for Zed editor with LSP, MCP server, snippets, and task integration"
