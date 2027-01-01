@@ -2,12 +2,37 @@
 
 Sample Cooklang files for testing the extension and learning the syntax.
 
-| File               | Demonstrates                                                        |
-| ------------------ | ------------------------------------------------------------------- |
-| `pancakes.cook`    | Basic recipe with frontmatter, ingredients, cookware, timers        |
-| `carbonara.cook`   | Sections (`= `), recipe notes (`> `), multi-step preparation        |
-| `stir-fry.cook`    | Ingredient preparation notes (`(diced)`), anonymous cookware (`{}`) |
-| `weekly-menu.menu` | Menu files with recipe references (`@./recipe{servings}`)           |
+| File                   | Demonstrates                                                        |
+| ---------------------- | ------------------------------------------------------------------- |
+| `pancakes.cook`        | Basic recipe with frontmatter, ingredients, cookware, timers        |
+| `carbonara.cook`       | Sections (`= `), recipe notes (`> `), multi-step preparation        |
+| `stir-fry.cook`        | Ingredient preparation notes (`(diced)`), anonymous cookware (`{}`) |
+| `weekly-menu.menu`     | Menu files with recipe references (`@./recipe{servings}`)           |
+| `config/pantry.conf`   | Pantry inventory (TOML): sections, quantities, expiry, low stock    |
+
+## Pantry
+
+`config/pantry.conf` is auto-discovered by `cook` (local `config/` dir first,
+then `~/.config/cook/`). It is TOML: each table is a storage location, and
+items are either a simple quantity string or an inline table with `quantity`,
+`bought`, `expire` (DD.MM.YYYY) and `low` (low-stock threshold) attributes.
+Keys with spaces must be quoted.
+
+Stock matching is **unit-strict**: a recipe asking for `125%g` flour is not
+covered by a pantry entry in `kg` — `cook` warns about the mismatch. The
+example quantities therefore use the same units as the recipes; `sea salt`
+(`pinch`) and `butter` (`knob`) intentionally mismatch to show the warning.
+
+Try from this directory:
+
+```sh
+cook pantry list                  # all items by section
+cook pantry expiring              # expired + expiring within 7 days
+cook pantry depleted              # out of stock / below low threshold
+cook pantry recipes               # recipes fully cookable from stock
+cook pantry recipes --partial     # + recipes missing a few ingredients
+cook shopping-list pancakes.cook  # only what is NOT already in stock
+```
 
 ## Images
 
