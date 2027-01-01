@@ -27,9 +27,9 @@ Both versions are pinned in `src/lib.rs` (`COOK_CLI_VERSION` and `COOKMD_VERSION
 
 ### Known issue: LSP positions after non-ASCII characters
 
-cookcli v0.45.0 bundles `cooklang-language-server` 0.7.2, which ignores LSP position-encoding negotiation: it emits and expects UTF-8 **byte offsets** but never declares `positionEncoding` in its initialize response, so clients fall back to the spec default of UTF-16 (Zed offers only UTF-16). Every diagnostic, hover, completion, and semantic token **after a multibyte character** (`é`, `ü`, `ñ`, …) is shifted by the byte/character difference. Note the LSP reports its own crate version in the editor (e.g. "0.7.2"), which is versioned independently from the cookcli binary version.
+cookcli v0.45.0 bundles `cooklang-language-server` 0.7.2, which ignores LSP position-encoding negotiation. It emits and expects UTF-8 byte offsets but never declares `positionEncoding` in its initialize response, so clients fall back to the spec default of UTF-16 (Zed offers only UTF-16). As a result, every diagnostic, hover, completion, and semantic token after a multibyte character (`é`, `ü`, `ñ`, …) shifts by the byte/character difference. The LSP also reports its own crate version in the editor (for example, "0.7.2"), which is versioned independently from the cookcli binary version.
 
-The upstream crate fixed this in `cooklang-language-server` **0.8.0**, but no cookcli release bundles it yet, so bumping `COOK_CLI_VERSION` cannot pick up the fix. Until a fixed cookcli release exists, a local stopgap is to build cookcli from source with the dependency bumped and drop the binary into the extension cache — the extension skips its download when the cached binary exists:
+The upstream crate fixed this in `cooklang-language-server` 0.8.0, but no cookcli release bundles it yet, so bumping `COOK_CLI_VERSION` can't pick up the fix. Until a fixed cookcli release exists, you can build cookcli from source with the dependency bumped and drop the binary into the extension cache. The extension skips its download when the cached binary exists:
 
 ```bash
 # 1. Use the release source tarball (git clones lack the prebuilt web assets
@@ -100,12 +100,12 @@ Pour the batter and cook for ~{2%minutes} on each side.
 | Cookware      | `#name{quantity}`      | `#pot{1}`                   |
 | Timer         | `~name{quantity%unit}` | `~{10%minutes}`             |
 | Preparation   | `(content)`            | `@tomato{2}(diced)`         |
-| Comment       | `// comment`           | `// This is a comment`      |
-| Block comment | `/* comment */`        | `/* Multi-line\ncomment */` |
+| Comment       | `-- comment`           | `-- This is a comment`      |
+| Block comment | `[- comment -]`        | `[- Multi-line\ncomment -]` |
 | Section       | `= Section name`       | `= Dry ingredients`         |
 | Recipe note   | `> note text`          | `> Serve hot`               |
 | Metadata      | `key: value`           | `servings: 4`               |
-| Frontmatter   | `---\nyaml\n---`       | See example above           |
+| Frontmatter   | `---\nyaml\n---`       | See the preceding example   |
 
 ### Snippets
 
@@ -281,7 +281,7 @@ cargo build --release --target wasm32-wasip2
 
 ### Testing
 
-1. Install the extension in development mode (see above).
+1. Install the extension in development mode (see the preceding section).
 2. Open a `.cook` file.
 3. Check that syntax highlighting works.
 4. Check that LSP features (completions, diagnostics) are active.

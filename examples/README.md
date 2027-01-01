@@ -20,12 +20,13 @@ items are either a simple quantity string or an inline table with `quantity`,
 `bought`, `expire` (DD.MM.YYYY) and `low` (low-stock threshold) attributes.
 Keys with spaces must be quoted.
 
-Stock matching is **unit-strict**: a recipe asking for `125%g` flour is not
-covered by a pantry entry in `kg` — `cook` warns about the mismatch. The
+Stock matching is *unit-strict*: a recipe that asks for `125%g` flour isn't
+covered by a pantry entry in `kg`. `cook` warns about the mismatch. The
 example quantities therefore use the same units as the recipes; `sea salt`
 (`pinch`) and `butter` (`knob`) intentionally mismatch to show the warning.
 `stir-fry.cook` uses spoon/cup units (tbsp, tsp, cups) against the metric
-pantry, so its shopping list shows several more mismatch warnings — same rule.
+pantry, so its shopping list shows several more mismatch warnings. The same
+rule applies.
 
 Try from this directory:
 
@@ -35,12 +36,12 @@ cook pantry expiring              # expired + expiring within 7 days
 cook pantry depleted              # out of stock / below low threshold
 cook pantry recipes               # recipes fully cookable from stock
 cook pantry recipes --partial     # + recipes missing a few ingredients
-cook shopping-list pancakes.cook  # only what is NOT already in stock
+cook shopping-list pancakes.cook  # only what isn't already in stock
 ```
 
 ## References and dated menus
 
-`berry-pancakes.cook` references another recipe with `@./pancakes{2}` — the
+`berry-pancakes.cook` references another recipe with `@./pancakes{2}`. The
 scale factor multiplies the referenced recipe (its `servings: 2` becomes 4).
 References expand when building shopping lists, so the pancakes ingredients
 merge into the list (and are deducted against the pantry):
@@ -49,9 +50,9 @@ merge into the list (and are deducted against the pantry):
 cook shopping-list berry-pancakes.cook
 ```
 
-`weekly-menu.menu` uses dated sections (`= Monday (2027-01-04)` — the first
-`YYYY-MM-DD` in the section name is the day). The CLI can narrow a menu to a
-date range:
+`weekly-menu.menu` uses dated sections, for example `= Monday (2027-01-04)`.
+The first `YYYY-MM-DD` in the section name is the day. `cook shopping-list`
+can narrow a menu to a date range:
 
 ```sh
 cook shopping-list weekly-menu.menu                        # whole week
@@ -64,9 +65,9 @@ cook shopping-list weekly-menu.menu --from today           # from today on
 `config/aisle.conf` groups ingredients into shopping-list categories. Format:
 `[category]` headers, one ingredient per line, synonyms separated by `|` (the
 first name is the one shown in lists), `//` comments. Lookup is
-case-insensitive and each name may appear only once in the file. The LSP loads
-it too (workspace `config/` dir or root) and offers its names and synonyms in
-`@` completion.
+case-insensitive and each name may appear only once in the file. The Language
+Server Protocol (LSP) server loads it too (workspace `config/` dir or root)
+and offers its names and synonyms in `@` completion.
 
 ```sh
 cook shopping-list pancakes.cook  # list grouped by aisle category
@@ -74,7 +75,7 @@ cook shopping-list pancakes.cook  # list grouped by aisle category
 
 ## Images
 
-The `.png` files demonstrate the [Cooklang picture conventions](https://github.com/cooklang/spec/blob/main/conventions.md#adding-pictures), which tools like the `cook server` web UI use:
+The `.png` files demonstrate the [Cooklang picture conventions](https://github.com/cooklang/spec/blob/main/conventions.md#adding-pictures), which tools like the `cook server` web interface use:
 
 | File            | Convention                                                          |
 | --------------- | ------------------------------------------------------------------- |
@@ -84,10 +85,12 @@ The `.png` files demonstrate the [Cooklang picture conventions](https://github.c
 | `stir-fry.1.png`| Step picture: recipe name + step number (1-based) before extension  |
 | `folder.png`    | Folder picture: a file named `folder` gives the directory an icon    |
 
-These are generated placeholders — replace them with real photos, keeping the exact filenames. Supported extensions: `.jpg`, `.jpeg`, `.png`, `.webp`, `.heic` (not `.gif`).
+These are generated placeholders. Replace them with real photos, and keep the
+exact filenames. Supported extensions: `.jpg`, `.jpeg`, `.png`, `.webp`, and
+`.heic`.
 
 ## Usage
 
 Open any `.cook` file in Zed with this extension installed to see syntax highlighting, snippets, and LSP features in action.
 
-To test the `cook` CLI tasks, open the command palette and run `task: spawn` to see available Cooklang tasks. Run `cook: Start server` to browse the recipes with their pictures in the web UI.
+To try the `cook` commands, open the command palette and run `task: spawn` to see the available Cooklang tasks. Run `cook: Start server` to browse the recipes with their pictures in the web interface.

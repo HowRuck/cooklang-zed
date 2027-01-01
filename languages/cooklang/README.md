@@ -19,12 +19,13 @@ This directory contains Tree-sitter query files (`.scm`) and language configurat
 
 Zed fetches and compiles this grammar to WebAssembly (WASM) automatically. The `.scm` query files in this directory are loaded alongside the compiled grammar.
 
-This grammar was chosen over the official `cooklang/tree-sitter-cooklang` because it exposes the quantity closing brace `}` as a visible token — the official grammar consumes it via a hidden external-scanner token (`_quantity_close`), which makes it impossible to capture in a query. It also provides a richer node taxonomy (integer/decimal/fractional quantities, units, step/section references, directives).
+This grammar was chosen over the official `cooklang/tree-sitter-cooklang` because it exposes the quantity closing brace `}` as a visible token. The official grammar consumes the brace through a hidden external-scanner token (`_quantity_close`), so you can't capture it in a query. This grammar also provides a richer node taxonomy (integer, decimal, and fractional quantities, units, step and section references, and directives).
 
-Caveat: this is a small, unaffiliated, single-maintainer project. If it becomes unmaintained, switching grammars requires rewriting the query files against the other grammar's node names.
+> [!NOTE]
+> This is a small, unaffiliated, single-maintainer project. If it becomes unmaintained, switching grammars requires rewriting the query files against the other grammar's node names.
 
 ## Why `highlights.scm` is adapted
 
-The upstream `highlights.scm` uses Neovim capture names (`@markup.heading`, `@nospell`, `@keyword.modifier`, ...) that Zed does not recognize. The adaptation maps the same nodes to Zed capture names (`@title`, `@comment`, `@keyword`, ...).
+The upstream `highlights.scm` uses Neovim capture names (`@markup.heading`, `@nospell`, `@keyword.modifier`, ...) that Zed doesn't recognize. The adaptation maps the same nodes to Zed capture names (`@title`, `@comment`, `@keyword`, ...).
 
 Unlike the previous grammar, both the opening `{` and closing `}` braces are captured as `@punctuation.bracket`, so quantity braces highlight consistently across ingredients, cookware, and timers.
