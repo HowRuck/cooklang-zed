@@ -43,6 +43,6 @@
 (preparation ")" @punctuation.bracket)
 (preparation content: (preparation_content) @string)
 
-; Quantity braces
+; Quantity opening brace (the closing brace is a hidden external token
+; and cannot be captured in a query)
 (quantity "{" @punctuation.bracket)
-(quantity "}" @punctuation.bracket)
