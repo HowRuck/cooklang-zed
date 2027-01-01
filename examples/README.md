@@ -7,10 +7,24 @@ Sample Cooklang files for testing the extension and learning the syntax.
 | `pancakes.cook`    | Basic recipe with frontmatter, ingredients, cookware, timers        |
 | `carbonara.cook`   | Sections (`= `), recipe notes (`> `), multi-step preparation        |
 | `stir-fry.cook`    | Ingredient preparation notes (`(diced)`), anonymous cookware (`{}`) |
-| `weekly-menu.menu` | Menu files with recipe references (`![[recipe]]`)                   |
+| `weekly-menu.menu` | Menu files with recipe references (`@./recipe{servings}`)           |
+
+## Images
+
+The `.png` files demonstrate the [Cooklang picture conventions](https://github.com/cooklang/spec/blob/main/conventions.md#adding-pictures), which tools like the `cook server` web UI use:
+
+| File            | Convention                                                          |
+| --------------- | ------------------------------------------------------------------- |
+| `pancakes.png`  | Recipe picture: same name as the recipe file, supported extension    |
+| `carbonara.png` | Recipe picture (matching is case-sensitive)                         |
+| `stir-fry.png`  | Recipe picture                                                      |
+| `stir-fry.1.png`| Step picture: recipe name + step number (1-based) before extension  |
+| `folder.png`    | Folder picture: a file named `folder` gives the directory an icon    |
+
+These are generated placeholders — replace them with real photos, keeping the exact filenames. Supported extensions: `.jpg`, `.jpeg`, `.png`, `.webp`, `.heic` (not `.gif`).
 
 ## Usage
 
 Open any `.cook` file in Zed with this extension installed to see syntax highlighting, snippets, and LSP features in action.
 
-To test the `cook` CLI tasks, open the command palette and run `task: spawn` to see available Cooklang tasks.
+To test the `cook` CLI tasks, open the command palette and run `task: spawn` to see available Cooklang tasks. Run `cook: Start server` to browse the recipes with their pictures in the web UI.
