@@ -16,13 +16,6 @@
       "matchStrings": ["const COOKMD_VERSION: &str = \"(?<currentValue>[^\"]+)\";"],
       "depNameTemplate": "@cookmd/mcp",
       "datasourceTemplate": "npm"
-    },
-    {
-      "customType": "regex",
-      "fileMatch": ["^extension\\.toml$"],
-      "matchStrings": ["commit = \"(?<currentValue>[a-f0-9]{40})\""],
-      "depNameTemplate": "cooklang/tree-sitter-cooklang",
-      "datasourceTemplate": "github-commits"
     }
   ]
 }
