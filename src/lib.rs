@@ -205,7 +205,10 @@ impl zed::Extension for CooklangExtension {
         Ok(zed::Command {
             command: binary_path,
             args: vec!["lsp".to_string()],
-            env: Default::default(),
+            // cook's tracing subscriber colors stderr by default and Zed's log
+            // panel shows the raw escape codes; tracing-subscriber honors
+            // NO_COLOR (https://no-color.org).
+            env: vec![("NO_COLOR".to_string(), "1".to_string())],
         })
     }
 
