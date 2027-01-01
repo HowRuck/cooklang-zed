@@ -1,0 +1,28 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "schedule": ["before 6am"],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "fileMatch": ["^src/lib\\.rs$"],
+      "matchStrings": ["const COOK_CLI_VERSION: &str = \"(?<currentValue>[^\"]+)\";"],
+      "depNameTemplate": "cooklang/cookcli",
+      "datasourceTemplate": "github-releases"
+    },
+    {
+      "customType": "regex",
+      "fileMatch": ["^src/lib\\.rs$"],
+      "matchStrings": ["const COOKMD_VERSION: &str = \"(?<currentValue>[^\"]+)\";"],
+      "depNameTemplate": "@cookmd/mcp",
+      "datasourceTemplate": "npm"
+    },
+    {
+      "customType": "regex",
+      "fileMatch": ["^extension\\.toml$"],
+      "matchStrings": ["commit = \"(?<currentValue>[a-f0-9]{40})\""],
+      "depNameTemplate": "cooklang/tree-sitter-cooklang",
+      "datasourceTemplate": "github-commits"
+    }
+  ]
+}
