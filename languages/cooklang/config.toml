@@ -1,0 +1,10 @@
+name = "Cooklang"
+grammar = "cooklang"
+path_suffixes = ["cook", "menu"]
+line_comments = ["// "]
+block_comment = { start = "/*", prefix = "", end = "*/", tab_size = 0 }
+brackets = [
+    { start = "{", end = "}", close = true, newline = false },
+    { start = "(", end = ")", close = true, newline = false },
+]
+autoclose_before = "})"

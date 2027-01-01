@@ -1,0 +1,145 @@
+{
+  "Frontmatter": {
+    "prefix": "fm",
+    "body": [
+      "---",
+      "title: ${1:Recipe Name}",
+      "servings: ${2:4}",
+      "tags: [${3:tag1, tag2}]",
+      "description: ${4:Short description}",
+      "---",
+      "",
+      "$0"
+    ],
+    "description": "YAML frontmatter block"
+  },
+  "Ingredient": {
+    "prefix": "ing",
+    "body": [
+      "@${1:name}{${2:amount}%${3:unit}}"
+    ],
+    "description": "Ingredient with quantity and unit"
+  },
+  "Ingredient (no quantity)": {
+    "prefix": "ingn",
+    "body": [
+      "@${1:name}"
+    ],
+    "description": "Ingredient without quantity"
+  },
+  "Ingredient with preparation": {
+    "prefix": "ingp",
+    "body": [
+      "@${1:name}{${2:amount}%${3:unit}}(${4:diced})"
+    ],
+    "description": "Ingredient with quantity and preparation note"
+  },
+  "Cookware": {
+    "prefix": "cw",
+    "body": [
+      "#${1:name}{}"
+    ],
+    "description": "Cookware item"
+  },
+  "Cookware with quantity": {
+    "prefix": "cwq",
+    "body": [
+      "#${1:name}{${2:amount}}"
+    ],
+    "description": "Cookware item with quantity"
+  },
+  "Timer": {
+    "prefix": "timer",
+    "body": [
+      "~${1:name}{${2:10}%${3|minutes,seconds,hours|}}"
+    ],
+    "description": "Timer with duration"
+  },
+  "Timer (anonymous)": {
+    "prefix": "timern",
+    "body": [
+      "~{${1:10}%${2|minutes,seconds,hours|}}"
+    ],
+    "description": "Anonymous timer"
+  },
+  "Section": {
+    "prefix": "sec",
+    "body": [
+      "= ${1:Section Name}",
+      "",
+      "$0"
+    ],
+    "description": "Section header"
+  },
+  "Recipe note": {
+    "prefix": "note",
+    "body": [
+      "> ${1:note text}"
+    ],
+    "description": "Recipe note (blockquote)"
+  },
+  "Metadata": {
+    "prefix": "meta",
+    "body": [
+      "${1:key}: ${2:value}"
+    ],
+    "description": "Metadata key-value pair"
+  },
+  "Comment": {
+    "prefix": "cm",
+    "body": [
+      "// ${1:comment}"
+    ],
+    "description": "Line comment"
+  },
+  "Block comment": {
+    "prefix": "bcm",
+    "body": [
+      "/*",
+      " ${1:comment}",
+      " */"
+    ],
+    "description": "Block comment"
+  },
+  "Recipe reference": {
+    "prefix": "ref",
+    "body": [
+      "@${1:Recipe Name}{${2:amount}%${3:unit}}"
+    ],
+    "description": "Reference to another recipe as ingredient"
+  },
+  "Full recipe template": {
+    "prefix": "recipe",
+    "body": [
+      "---",
+      "title: ${1:Recipe Name}",
+      "servings: ${2:4}",
+      "tags: [${3:tag}]",
+      "description: ${4:Short description}",
+      "---",
+      "",
+      "= ${5:Ingredients}",
+      "",
+      "@${6:ingredient}{${7:amount}%${8:unit}}",
+      "",
+      "= ${9:Steps}",
+      "",
+      "${10:Step description} @${11:ingredient}{${12:amount}%${13:unit}} in a #${14:pan}{}.",
+      "",
+      "Cook for ~{${15:10}%minutes}.",
+      "",
+      "> ${16:Serve hot.}",
+      "",
+      "$0"
+    ],
+    "description": "Complete recipe skeleton"
+  },
+  "Step with ingredients": {
+    "prefix": "step",
+    "body": [
+      "${1:Mix} @${2:ingredient}{${3:amount}%${4:unit}} and @${5:ingredient}{${6:amount}%${7:unit}} in a #${8:bowl}{}.",
+      "$0"
+    ],
+    "description": "Cooking step with ingredients and cookware"
+  }
+}

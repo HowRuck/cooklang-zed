@@ -1,0 +1,380 @@
+[
+  {
+    "label": "cook: Start server",
+    "command": "cook",
+    "args": [
+      "server",
+      "$ZED_WORKTREE_ROOT"
+    ],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "use_new_terminal": true,
+    "allow_concurrent_runs": true,
+    "reveal": "always",
+    "hide": "never"
+  },
+  {
+    "label": "cook: Start server and open browser",
+    "command": "cook",
+    "args": [
+      "server",
+      "--open",
+      "$ZED_WORKTREE_ROOT"
+    ],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "use_new_terminal": true,
+    "allow_concurrent_runs": true,
+    "reveal": "always",
+    "hide": "never"
+  },
+  {
+    "label": "cook: Start server on port 8080",
+    "command": "cook",
+    "args": [
+      "server",
+      "--port",
+      "8080",
+      "$ZED_WORKTREE_ROOT"
+    ],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "use_new_terminal": true,
+    "allow_concurrent_runs": true,
+    "reveal": "always",
+    "hide": "never"
+  },
+  {
+    "label": "cook: Start server on port 8080 and open browser",
+    "command": "cook",
+    "args": [
+      "server",
+      "--port",
+      "8080",
+      "--open",
+      "$ZED_WORKTREE_ROOT"
+    ],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "use_new_terminal": true,
+    "allow_concurrent_runs": true,
+    "reveal": "always",
+    "hide": "never"
+  },
+  {
+    "label": "cook: Parse current recipe",
+    "command": "cook",
+    "args": [
+      "recipe",
+      "$ZED_RELATIVE_FILE"
+    ],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "use_new_terminal": true,
+    "reveal": "always",
+    "hide": "never"
+  },
+  {
+    "label": "cook: Parse current recipe (JSON)",
+    "command": "cook",
+    "args": [
+      "recipe",
+      "--format",
+      "json",
+      "$ZED_RELATIVE_FILE"
+    ],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "use_new_terminal": true,
+    "reveal": "always",
+    "hide": "never"
+  },
+  {
+    "label": "cook: Scale current recipe x2",
+    "command": "cook",
+    "args": [
+      "recipe",
+      "--scale",
+      "2",
+      "$ZED_RELATIVE_FILE"
+    ],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "use_new_terminal": true,
+    "reveal": "always",
+    "hide": "never"
+  },
+  {
+    "label": "cook: Scale current recipe x0.5",
+    "command": "cook",
+    "args": [
+      "recipe",
+      "--scale",
+      "0.5",
+      "$ZED_RELATIVE_FILE"
+    ],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "use_new_terminal": true,
+    "reveal": "always",
+    "hide": "never"
+  },
+  {
+    "label": "cook: Shopping list from current recipe",
+    "command": "cook",
+    "args": [
+      "shopping-list",
+      "$ZED_RELATIVE_FILE"
+    ],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "use_new_terminal": true,
+    "reveal": "always",
+    "hide": "never"
+  },
+  {
+    "label": "cook: Search recipes (uses selection)",
+    "command": "cook",
+    "args": [
+      "search",
+      "$ZED_SELECTED_TEXT"
+    ],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "use_new_terminal": true,
+    "reveal": "always",
+    "hide": "never"
+  },
+  {
+    "label": "cook: Validate all recipes (doctor)",
+    "command": "cook",
+    "args": [
+      "doctor",
+      "validate",
+      "$ZED_WORKTREE_ROOT"
+    ],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "use_new_terminal": true,
+    "reveal": "always",
+    "hide": "never"
+  },
+  {
+    "label": "cook: Seed sample recipes",
+    "command": "cook",
+    "args": [
+      "seed",
+      "$ZED_WORKTREE_ROOT"
+    ],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "use_new_terminal": true,
+    "reveal": "always",
+    "hide": "never"
+  },
+  {
+    "label": "cook: List pantry items",
+    "command": "cook",
+    "args": [
+      "pantry",
+      "list"
+    ],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "use_new_terminal": true,
+    "reveal": "always",
+    "hide": "never"
+  },
+  {
+    "label": "cook: Import recipe from URL (uses clipboard)",
+    "command": "sh",
+    "args": [
+      "-c",
+      "cook import \"$(pbpaste 2>/dev/null || xclip -o 2>/dev/null || xsel --clipboard 2>/dev/null)\""
+    ],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "use_new_terminal": true,
+    "reveal": "always",
+    "hide": "never"
+  },
+  {
+    "label": "cook: API - List all recipes",
+    "command": "curl",
+    "args": [
+      "-s",
+      "http://localhost:9080/api/recipes"
+    ],
+    "use_new_terminal": true,
+    "reveal": "always",
+    "hide": "never"
+  },
+  {
+    "label": "cook: API - Get current recipe (JSON)",
+    "command": "curl",
+    "args": [
+      "-s",
+      "http://localhost:9080/api/recipes/$ZED_RELATIVE_FILE"
+    ],
+    "use_new_terminal": true,
+    "reveal": "always",
+    "hide": "never"
+  },
+  {
+    "label": "cook: API - Get current recipe (raw text)",
+    "command": "curl",
+    "args": [
+      "-s",
+      "http://localhost:9080/api/recipes/raw/$ZED_RELATIVE_FILE"
+    ],
+    "use_new_terminal": true,
+    "reveal": "always",
+    "hide": "never"
+  },
+  {
+    "label": "cook: API - Search recipes (uses selection)",
+    "command": "curl",
+    "args": [
+      "-s",
+      "http://localhost:9080/api/search?q=$ZED_SELECTED_TEXT"
+    ],
+    "use_new_terminal": true,
+    "reveal": "always",
+    "hide": "never"
+  },
+  {
+    "label": "cook: API - Server stats",
+    "command": "curl",
+    "args": [
+      "-s",
+      "http://localhost:9080/api/stats"
+    ],
+    "use_new_terminal": true,
+    "reveal": "always",
+    "hide": "never"
+  },
+  {
+    "label": "cook: API - List menus",
+    "command": "curl",
+    "args": [
+      "-s",
+      "http://localhost:9080/api/menus"
+    ],
+    "use_new_terminal": true,
+    "reveal": "always",
+    "hide": "never"
+  },
+  {
+    "label": "cook: API - Shopping list items",
+    "command": "curl",
+    "args": [
+      "-s",
+      "http://localhost:9080/api/shopping_list/items"
+    ],
+    "use_new_terminal": true,
+    "reveal": "always",
+    "hide": "never"
+  },
+  {
+    "label": "cook: API - Shopping list (checked items)",
+    "command": "curl",
+    "args": [
+      "-s",
+      "http://localhost:9080/api/shopping_list/checked"
+    ],
+    "use_new_terminal": true,
+    "reveal": "always",
+    "hide": "never"
+  },
+  {
+    "label": "cook: API - Pantry contents",
+    "command": "curl",
+    "args": [
+      "-s",
+      "http://localhost:9080/api/pantry"
+    ],
+    "use_new_terminal": true,
+    "reveal": "always",
+    "hide": "never"
+  },
+  {
+    "label": "cook: API - Pantry expiring items",
+    "command": "curl",
+    "args": [
+      "-s",
+      "http://localhost:9080/api/pantry/expiring"
+    ],
+    "use_new_terminal": true,
+    "reveal": "always",
+    "hide": "never"
+  },
+  {
+    "label": "cook: API - Pantry depleted items",
+    "command": "curl",
+    "args": [
+      "-s",
+      "http://localhost:9080/api/pantry/depleted"
+    ],
+    "use_new_terminal": true,
+    "reveal": "always",
+    "hide": "never"
+  },
+  {
+    "label": "cook: API - Reload recipes from disk",
+    "command": "curl",
+    "args": [
+      "-s",
+      "-X",
+      "POST",
+      "http://localhost:9080/api/reload"
+    ],
+    "use_new_terminal": true,
+    "reveal": "always",
+    "hide": "never"
+  },
+  {
+    "label": "cook: API - Sync status",
+    "command": "curl",
+    "args": [
+      "-s",
+      "http://localhost:9080/api/sync/status"
+    ],
+    "use_new_terminal": true,
+    "reveal": "always",
+    "hide": "never"
+  },
+  {
+    "label": "cook: Open API docs in browser",
+    "command": "sh",
+    "args": [
+      "-c",
+      "open \"http://localhost:9080/api-docs\" 2>/dev/null || xdg-open \"http://localhost:9080/api-docs\" 2>/dev/null || start \"http://localhost:9080/api-docs\""
+    ],
+    "use_new_terminal": true,
+    "reveal": "always",
+    "hide": "never"
+  },
+  {
+    "label": "cook: Open web UI in browser",
+    "command": "sh",
+    "args": [
+      "-c",
+      "open \"http://localhost:9080/\" 2>/dev/null || xdg-open \"http://localhost:9080/\" 2>/dev/null || start \"http://localhost:9080/\""
+    ],
+    "use_new_terminal": true,
+    "reveal": "always",
+    "hide": "never"
+  },
+  {
+    "label": "cook: Install agent skills (npx skills add)",
+    "command": "npx",
+    "args": [
+      "-y",
+      "skills",
+      "add",
+      "cooklang/cooklang-skills"
+    ],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "use_new_terminal": true,
+    "reveal": "always",
+    "hide": "never"
+  },
+  {
+    "label": "cook: Install agent skills (git clone to .agents/skills)",
+    "command": "sh",
+    "args": [
+      "-c",
+      "mkdir -p .agents/skills && curl -sL https://github.com/cooklang/cooklang-skills/archive/refs/heads/main.tar.gz | tar -xz -C /tmp && cp -R /tmp/cooklang-skills-main/skills/* .agents/skills/ && rm -rf /tmp/cooklang-skills-main && echo 'Skills installed to .agents/skills/'"
+    ],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "use_new_terminal": true,
+    "reveal": "always",
+    "hide": "never"
+  }
+]
