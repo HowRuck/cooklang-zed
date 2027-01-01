@@ -1,0 +1,86 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://raw.githubusercontent.com/HowRuck/cooklang-zed/main/schemas/language-config.schema.json",
+  "title": "Zed Language Config",
+  "description": "Schema for Zed language config.toml files. Based on https://zed.dev/docs/extensions/languages",
+  "type": "object",
+  "required": ["name"],
+  "properties": {
+    "name": {
+      "description": "Human-readable name of the language",
+      "type": "string",
+      "minLength": 1
+    },
+    "grammar": {
+      "description": "Name of the Tree-sitter grammar for this language",
+      "type": "string"
+    },
+    "path_suffixes": {
+      "description": "File extensions associated with this language",
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "line_comments": {
+      "description": "Line comment prefixes",
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "block_comment": {
+      "description": "Block comment configuration",
+      "type": "object",
+      "properties": {
+        "start": { "type": "string" },
+        "end": { "type": "string" },
+        "prefix": { "type": "string" },
+        "tab_size": { "type": "integer" }
+      },
+      "additionalProperties": false
+    },
+    "brackets": {
+      "description": "Bracket pair definitions",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["start", "end"],
+        "properties": {
+          "start": { "type": "string" },
+          "end": { "type": "string" },
+          "close": { "type": "boolean" },
+          "newline": { "type": "boolean" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "autoclose_before": {
+      "description": "Characters before which brackets are auto-closed",
+      "type": "string"
+    },
+    "tab_size": {
+      "description": "Number of spaces per tab",
+      "type": "integer",
+      "minimum": 1
+    },
+    "hard_tabs": {
+      "description": "Whether to use hard tabs",
+      "type": "boolean"
+    },
+    "soft_wrap": {
+      "description": "Soft wrap behavior",
+      "type": "string",
+      "enum": ["none", "prefer_line", "prefer_container"]
+    },
+    "word_characters": {
+      "description": "Regex pattern for word characters",
+      "type": "string"
+    },
+    "increase_indent_pattern": {
+      "description": "Regex for lines that increase indent",
+      "type": "string"
+    },
+    "decrease_indent_pattern": {
+      "description": "Regex for lines that decrease indent",
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,117 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://raw.githubusercontent.com/HowRuck/cooklang-zed/main/schemas/tasks.schema.json",
+  "title": "Zed Tasks",
+  "description": "Schema for Zed editor task definitions. Based on https://zed.dev/docs/tasks",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["label", "command"],
+    "properties": {
+      "label": {
+        "description": "A short description of the task",
+        "type": "string",
+        "minLength": 1
+      },
+      "command": {
+        "description": "The command to execute",
+        "type": "string",
+        "minLength": 1
+      },
+      "args": {
+        "description": "Arguments to pass to the command",
+        "type": "array",
+        "items": { "type": "string" }
+      },
+      "cwd": {
+        "description": "Current working directory for the command",
+        "type": "string"
+      },
+      "env": {
+        "description": "Environment variables to set",
+        "type": "object",
+        "additionalProperties": { "type": "string" }
+      },
+      "use_new_terminal": {
+        "description": "Whether to use a new terminal tab",
+        "type": "boolean",
+        "default": false
+      },
+      "allow_concurrent_runs": {
+        "description": "Whether to allow multiple instances of the same task",
+        "type": "boolean",
+        "default": false
+      },
+      "reveal": {
+        "description": "When to show the terminal pane",
+        "type": "string",
+        "enum": ["always", "no_focus", "never"],
+        "default": "always"
+      },
+      "hide": {
+        "description": "When to hide the terminal pane after the command finishes",
+        "type": "string",
+        "enum": ["always", "never", "on_success"],
+        "default": "never"
+      },
+      "shell": {
+        "description": "How to spawn the command",
+        "oneOf": [
+          {
+            "type": "string",
+            "enum": ["system"]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "program": { "type": "string" }
+            },
+            "required": ["program"],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "with_arguments": {
+                "type": "object",
+                "properties": {
+                  "program": { "type": "string" },
+                  "args": {
+                    "type": "array",
+                    "items": { "type": "string" }
+                  }
+                },
+                "required": ["program"],
+                "additionalProperties": false
+              }
+            },
+            "required": ["with_arguments"],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "show_summary": {
+        "description": "Whether to show the task line in the output",
+        "type": "boolean",
+        "default": true
+      },
+      "show_command": {
+        "description": "Whether to show the command line in the output",
+        "type": "boolean",
+        "default": true
+      },
+      "save": {
+        "description": "Which edited buffers to save before running the task",
+        "type": "string",
+        "enum": ["all", "current", "none"],
+        "default": "none"
+      },
+      "tags": {
+        "description": "Tags for filtering and referencing tasks",
+        "type": "array",
+        "items": { "type": "string" }
+      }
+    },
+    "additionalProperties": false
+  }
+}

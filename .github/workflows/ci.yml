@@ -1,0 +1,75 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  check:
+    name: check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: install-rust
+        uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable 2026-12-10
+        with:
+          components: clippy, rustfmt
+
+      - name: cache-cargo
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+
+      - name: check-formatting
+        run: cargo fmt --all -- --check
+
+      - name: run-clippy
+        run: cargo clippy --all-targets -- -D warnings
+
+      - name: build
+        run: cargo build --release --verbose
+
+  wasm-build:
+    name: wasm-build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: install-rust
+        uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable 2026-12-10
+        with:
+          targets: wasm32-wasip2
+
+      - name: cache-cargo
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+
+      - name: build-wasm
+        run: cargo build --release --target wasm32-wasip2 --verbose
+
+  validate-manifest:
+    name: validate-manifest
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: install-uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+
+      - name: validate-extension-toml
+        run: uvx check-jsonschema --schemafile schemas/extension.schema.json extension.toml
+
+      - name: validate-cargo-toml
+        run: uvx check-jsonschema --schemafile https://json.schemastore.org/cargo.json Cargo.toml
+
+      - name: validate-config-toml
+        run: uvx check-jsonschema --schemafile schemas/language-config.schema.json languages/cooklang/config.toml
+
+      - name: validate-snippets-json
+        run: uvx check-jsonschema --schemafile schemas/snippets.schema.json snippets/cooklang.json
+
+      - name: validate-tasks-json
+        run: uvx check-jsonschema --schemafile schemas/tasks.schema.json languages/cooklang/tasks.json

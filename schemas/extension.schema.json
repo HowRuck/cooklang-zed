@@ -1,0 +1,107 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://raw.githubusercontent.com/HowRuck/cooklang-zed/main/schemas/extension.schema.json",
+  "title": "Zed Extension Manifest",
+  "description": "Schema for Zed extension.toml manifest files. Based on https://zed.dev/docs/extensions/developing-extensions",
+  "type": "object",
+  "required": ["id", "name", "version", "schema_version"],
+  "properties": {
+    "id": {
+      "description": "Unique identifier for the extension",
+      "type": "string",
+      "minLength": 1
+    },
+    "name": {
+      "description": "Human-readable name of the extension",
+      "type": "string",
+      "minLength": 1
+    },
+    "version": {
+      "description": "Semantic version of the extension",
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+"
+    },
+    "schema_version": {
+      "description": "Manifest schema version",
+      "type": "integer",
+      "const": 1
+    },
+    "description": {
+      "description": "Short description of the extension",
+      "type": "string"
+    },
+    "authors": {
+      "description": "List of extension authors",
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "repository": {
+      "description": "URL of the extension's source repository",
+      "type": "string",
+      "format": "uri"
+    },
+    "icon": {
+      "description": "Path to a square PNG icon file",
+      "type": "string"
+    },
+    "snippets": {
+      "description": "Paths to snippet files",
+      "oneOf": [
+        { "type": "string" },
+        {
+          "type": "array",
+          "items": { "type": "string" },
+          "minItems": 1
+        }
+      ]
+    },
+    "grammars": {
+      "description": "Tree-sitter grammars provided by the extension",
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["repository", "commit"],
+        "properties": {
+          "repository": {
+            "type": "string",
+            "format": "uri"
+          },
+          "commit": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "language_servers": {
+      "description": "Language servers provided by the extension",
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string" },
+          "language": { "type": "string" },
+          "languages": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "context_servers": {
+      "description": "MCP/context servers provided by the extension",
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string" }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}

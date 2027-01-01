@@ -253,7 +253,7 @@ cooklang-zed/
 
 ```bash
 # Build the extension (WebAssembly)
-cargo build --release --target wasm32-wasip1
+cargo build --release --target wasm32-wasip2
 ```
 
 ### Testing
