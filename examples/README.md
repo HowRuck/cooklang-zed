@@ -4,10 +4,11 @@ Sample Cooklang files for testing the extension and learning the syntax.
 
 | File                   | Demonstrates                                                        |
 | ---------------------- | ------------------------------------------------------------------- |
-| `pancakes.cook`        | Basic recipe with frontmatter, ingredients, cookware, timers        |
+| `pancakes.cook`        | Basic recipe, plus `--` line and `[- ... -]` block comments         |
 | `carbonara.cook`       | Sections (`= `), recipe notes (`> `), multi-step preparation        |
 | `stir-fry.cook`        | Ingredient preparation notes (`(diced)`), anonymous cookware (`{}`) |
-| `weekly-menu.menu`     | Menu files with recipe references (`@./recipe{servings}`)           |
+| `berry-pancakes.cook`  | Recipe references inside a recipe (`@./pancakes{2}`, scaled)        |
+| `weekly-menu.menu`     | Menu files: recipe references and dated sections (`= Monday (2027-01-04)`) |
 | `config/pantry.conf`   | Pantry inventory (TOML): sections, quantities, expiry, low stock    |
 | `config/aisle.conf`    | Shopping-list aisles: categories and ingredient synonyms (`\|`)     |
 
@@ -35,6 +36,27 @@ cook pantry depleted              # out of stock / below low threshold
 cook pantry recipes               # recipes fully cookable from stock
 cook pantry recipes --partial     # + recipes missing a few ingredients
 cook shopping-list pancakes.cook  # only what is NOT already in stock
+```
+
+## References and dated menus
+
+`berry-pancakes.cook` references another recipe with `@./pancakes{2}` — the
+scale factor multiplies the referenced recipe (its `servings: 2` becomes 4).
+References expand when building shopping lists, so the pancakes ingredients
+merge into the list (and are deducted against the pantry):
+
+```sh
+cook shopping-list berry-pancakes.cook
+```
+
+`weekly-menu.menu` uses dated sections (`= Monday (2027-01-04)` — the first
+`YYYY-MM-DD` in the section name is the day). The CLI can narrow a menu to a
+date range:
+
+```sh
+cook shopping-list weekly-menu.menu                        # whole week
+cook shopping-list weekly-menu.menu --from 2027-01-04 --to 2027-01-06   # Mon-Wed only
+cook shopping-list weekly-menu.menu --from today           # from today on
 ```
 
 ## Aisles

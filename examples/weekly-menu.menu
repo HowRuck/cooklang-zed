@@ -1,36 +1,36 @@
 ---
 title: Weekly Meal Plan
 tags: [menu, weekly]
-description: Sample weekly meal plan demonstrating menu files
+description: Sample weekly meal plan demonstrating menu files with dated sections
 ---
 
-= Monday
+= Monday (2027-01-04)
 
 @./pancakes{4%servings} for breakfast
 @./carbonara{4%servings} for dinner
 
-= Tuesday
+= Tuesday (2027-01-05)
 
 @./stir-fry{3%servings} for dinner
 
-= Wednesday
+= Wednesday (2027-01-06)
 
 @./pancakes{2%servings} for breakfast
 @./stir-fry{6%servings} for dinner
 
-= Thursday
+= Thursday (2027-01-07)
 
 @./carbonara{2} for dinner
 
-= Friday
+= Friday (2027-01-08)
 
 @./stir-fry{3%servings} for dinner
 
-= Saturday
+= Saturday (2027-01-09)
 
 @./pancakes{4%servings} for brunch
 @./carbonara{4%servings} for dinner
 
-= Sunday
+= Sunday (2027-01-10)
 
 @./carbonara{4%servings} for dinner
